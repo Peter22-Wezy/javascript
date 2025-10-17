@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>javascrip scope and coloures example</h1>
+    <script>
+        // scope:
+        // localscope : variablesdeclaredinsideafunctionareonlyaccesibleinsidethatfunction.
+        // globalscope:variableysdeclaredoutsidefunctionsareaccessibleanywhere
+        let globalvar = "I'mglobal";
+
+        function testscope() {
+            letloclavar = "I'm local";
+            console.log(globalvar);//Accessible
+            console.log(letloclavar);//Accessible
+        }
+
+        testscope();
+        /*
+        closures:
+        A closure is a function that "remember "its sxope,even after the outer
+        function has finished running.*/
+
+        function outer() {
+            let count = 0;
+            return functon inner() {
+                count++;
+                console.log("Count:", count);
+            };
+        }
+        const counter=outer();
+        counter();//count:1
+        counter();//count:2
+        counter();//count:3
+        //inner ()still has access to count even though outer() had finishedd excuting.
+        
+
+    </script>
+
+
+</body>
+
+</html>

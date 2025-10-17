@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Higher -Oreder Functions</h1>
+    <h2>1.Simple example1-Passing afunctionas a parameter</h2>
+    <h3>Real Example-Bulit-inJavascript Function(ForEach)</h3>
+    <script>
+        function sayHello() {
+            console.log("HellofromsayHellofunction");
+        }
+        function greetUser(callback) {
+            // callbackisafunctionparameter
+            console.log("greeterUser is a claling the clalback..");
+            callback();//runthefunctionthatwaspassedin
+        }
+        greetUser(sayHello);
+        console.log("=======Example2:Returingafunction======");
+        function createGreeter() {
+            console.log("createrGreeteris return inga newfunction")
+        };
+        const greeterUser = createGreeter();//greeternowholdsthereturnedfunction
+        greeter();//call the returned function
+
+        console.log(
+            "=======Example 3:Buit -in Higher -Oreder function (forEach)======"
+        );
+        const number = [1, 2, 3, 4]
+        number.forEach(function (num)){
+            console.log("Number:", num);
+        }
+
+
+
+
+    </script>
+</body>
+
+</html>
